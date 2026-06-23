@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-iqra-green: #0A4D2E;
+  --color-iqra-green-dark: #06331E;
+  --color-iqra-green-light: #EBF7F0;
+  --color-iqra-gold: #C59B27;
+  --color-iqra-gold-dark: #A37E1E;
+  --color-iqra-gold-light: #F8F3E5;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-gray-50 text-gray-900 selection:bg-iqra-green/10 selection:text-iqra-green;
+  }
+}
+
+/* Custom laser scanning animations */
+@keyframes laserSweep {
+  0% { transform: translateY(0%); opacity: 0.8; }
+  50% { transform: translateY(400%); opacity: 0.8; }
+  100% { transform: translateY(0%); opacity: 0.8; }
+}
+
+.animate-laser {
+  animation: laserSweep 3s ease-in-out infinite;
+}
+
+/* Watermark styles */
+.watermark-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark-container::after {
+  content: "ATTESTED BY IQRA UNIVERSITY";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-family: "Outfit", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: rgba(10, 77, 46, 0.04);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+  z-index: 5;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Iqra Verify",
+  "description": "Official Degree & Transcript Authentication, Verification & Attestation Platform for Iqra University, powered by ARIA OCR intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
